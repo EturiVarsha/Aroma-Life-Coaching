@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaroma Life Coaching — Healing · Clarity · Transformation</title>
+<meta name="description" content="A safe space for healing, clarity, and personal transformation. Online one-to-one life coaching by a qualified doctor with 15+ years of experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF8F2;
+  --cream2: #F7EFE3;
+  --cream3: #EFE3D0;
+  --sage: #6B8C6F;
+  --sage-dark: #4A6B4E;
+  --sage-light: #EBF2EC;
+  --sage-mid: #C5D9C7;
+  --rose: #C0907A;
+  --rose-light: #F9F1EE;
+  --rose-mid: #E8C5B8;
+  --gold: #B8935A;
+  --gold-light: #F5ECD7;
+  --gold-mid: #D4B896;
+  --text: #2A2017;
+  --text2: #5C4F3A;
+  --text3: #8A7D6B;
+  --white: #FFFCF8;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Nunito', system-ui, sans-serif;
+  --border: rgba(184,147,90,0.2);
+  --shadow: 0 4px 24px rgba(42,32,23,0.08);
+  --shadow-sm: 0 2px 12px rgba(42,32,23,0.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--sage-mid);color:var(--sage-dark)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--gold-mid);border-radius:4px}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,248,242,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.nav-logo {
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.nav-logo-name {
+  font-family: var(--serif); font-size: 1.35rem; font-weight: 500;
+  color: var(--text); letter-spacing: 0.04em;
+}
+.nav-logo-sub {
+  font-size: 0.65rem; font-weight: 400; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+}
+.nav-links { display: none; list-style: none; gap: 0.25rem; }
+@media(min-width:860px){.nav-links{display:flex}}
+.nav-links a {
+  font-size: 0.875rem; font-weight: 500; color: var(--text2);
+  padding: 0.45rem 0.9rem; border-radius: 40px; transition: all 0.2s;
+}
+.nav-links a:hover { background: var(--sage-light); color: var(--sage-dark); }
+.nav-cta {
+  font-size: 0.825rem; font-weight: 600; padding: 0.6rem 1.4rem;
+  background: var(--sage); color: #fff; border-radius: 40px;
+  transition: all 0.2s; border: none; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(107,140,111,0.35);
+}
+.nav-cta:hover { background: var(--sage-dark); transform: translateY(-1px); }
+.ham { display: flex; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+@media(min-width:860px){.ham{display:none}}
+.ham span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 2px; }
+.mob-menu { display: none; position: fixed; inset: 0; z-index: 99; background: var(--cream); flex-direction: column; padding: 6rem 2.5rem 2rem; }
+.mob-menu.open { display: flex; }
+.mob-menu a { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--text); padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.mob-menu a:hover { color: var(--sage); }
+.mob-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 0.8rem; font-weight: 500; color: var(--text3); cursor: pointer; background: none; border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 40px; }
+
+/* ── LAYOUT ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: clamp(4rem, 8vw, 7rem) 0; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--cream);
+  min-height: 100svh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 5rem 0 3rem;
+}
+/* petal pattern */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(192,144,122,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 80%, rgba(107,140,111,0.1) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, rgba(184,147,90,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+}
+@media(min-width:900px){.hero-inner{grid-template-columns:1fr 1fr;gap:5rem}}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+}
+.hero-eyebrow::before, .hero-eyebrow::after { content: '✦'; font-size: 0.6rem; }
+
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 400; line-height: 1.1; letter-spacing: 0.01em;
+  color: var(--text); margin-bottom: 1.5rem;
+}
+.hero-h1 em { font-style: italic; color: var(--sage-dark); }
+
+.hero-sub {
+  font-size: clamp(0.95rem, 2vw, 1.05rem); color: var(--text2);
+  line-height: 1.85; max-width: 460px; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.btn-primary {
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+  padding: 0.85rem 2rem; background: var(--sage); color: #fff;
+  border-radius: 40px; border: none; cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(107,140,111,0.35);
+}
+.btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); }
+
+.btn-outline {
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+  padding: 0.85rem 2rem; background: transparent; color: var(--sage-dark);
+  border-radius: 40px; border: 2px solid var(--sage-mid); cursor: pointer; transition: all 0.25s;
+}
+.btn-outline:hover { background: var(--sage-light); border-color: var(--sage); }
+
+/* Hero image */
+.hero-img-wrap {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+}
+.hero-img-bg {
+  width: min(460px, 100%); aspect-ratio: 3/4;
+  border-radius: 60% 40% 50% 50% / 50% 50% 40% 60%;
+  overflow: hidden; position: relative;
+  background: var(--sage-light);
+  box-shadow: var(--shadow);
+}
+.hero-img-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+/* floating badges */
+.hero-badge {
+  position: absolute; background: #fff;
+  border-radius: 16px; box-shadow: var(--shadow);
+  padding: 0.8rem 1.2rem; display: flex; align-items: center; gap: 0.6rem;
+  border: 1px solid var(--border);
+}
+.hb-1 { top: 8%; right: -1rem; }
+.hb-2 { bottom: 12%; left: -1rem; }
+@media(max-width:500px) { .hb-1, .hb-2 { display: none; } }
+.hb-icon { font-size: 1.4rem; }
+.hb-text { display: flex; flex-direction: column; line-height: 1.2; }
+.hb-val { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--text); }
+.hb-lbl { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+
+/* ── STRIP ── */
+.strip {
+  background: var(--sage); padding: 1.5rem 0;
+  overflow: hidden;
+}
+.strip-track {
+  display: flex; width: max-content;
+  animation: strip-scroll 25s linear infinite;
+}
+.strip-track:hover { animation-play-state: paused; }
+.strip-item {
+  font-family: var(--serif); font-size: 1rem; font-style: italic; font-weight: 400;
+  color: rgba(255,255,255,0.85); white-space: nowrap; padding: 0 2.5rem;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.strip-item::after { content: '🌸'; font-style: normal; font-size: 0.85rem; }
+@keyframes strip-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── INTRO ── */
+.intro-section { background: var(--cream); text-align: center; }
+.intro-lotus { font-size: 2.5rem; margin-bottom: 1rem; }
+.intro-h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400; line-height: 1.2;
+  color: var(--text); margin-bottom: 1.5rem;
+}
+.intro-h2 em { font-style: italic; color: var(--sage-dark); }
+.intro-sub { font-size: 1rem; color: var(--text2); line-height: 1.85; max-width: 680px; margin: 0 auto; }
+
+/* Divider */
+.divider {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin: 2.5rem auto; max-width: 280px;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-icon { color: var(--gold); font-size: 1rem; }
+
+/* ── HOW WE HELP ── */
+.help-section { background: var(--cream2); }
+.help-grid {
+  margin-top: 3rem;
+  display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+}
+@media(min-width:600px){.help-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.help-grid{grid-template-columns:repeat(4,1fr)}}
+
+.help-card {
+  background: #fff; border-radius: 20px; padding: 2rem 1.75rem;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: all 0.3s; text-align: center; position: relative; overflow: hidden;
+}
+.help-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+  border-radius: 20px 20px 0 0;
+}
+.help-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--sage-mid); }
+.help-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.help-card-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--text); margin-bottom: 0.6rem; }
+.help-card-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.8; }
+
+/* ── ABOUT / SUPPORT ── */
+.support-section { background: var(--cream); }
+.support-inner {
+  display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center;
+}
+@media(min-width:900px){.support-inner{grid-template-columns:1fr 1fr;gap:6rem}}
+
+.support-img {
+  position: relative;
+}
+.support-img-frame {
+  width: min(420px, 100%); aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--cream2);
+  box-shadow: 0 0 0 3px var(--sage-mid), var(--shadow);
+  margin: 0 auto;
+}
+.support-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+.support-ornament {
+  position: absolute; bottom: -1rem; right: 5%;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-mid);
+  border-radius: 16px; padding: 1rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.so-num { font-family: var(--serif); font-size: 2rem; font-weight: 500; color: var(--gold); line-height: 1; }
+.so-lbl { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-top: 0.2rem; }
+
+.support-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; margin: 2rem 0; }
+.support-item { display: flex; align-items: flex-start; gap: 1rem; }
+.si-check {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--sage-light); display: flex; align-items: center; justify-content: center;
+  color: var(--sage-dark); font-size: 0.9rem; font-weight: 700; margin-top: 0.1rem;
+}
+.si-text { font-size: 0.9rem; color: var(--text2); line-height: 1.7; }
+.si-text strong { color: var(--text); font-weight: 600; }
+
+/* ── WHY CHOOSE ── */
+.why-section {
+  background: linear-gradient(135deg, var(--sage-dark) 0%, #3a5940 50%, #2d4a32 100%);
+  position: relative; overflow: hidden;
+}
+.why-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.04) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 20%, rgba(184,147,90,0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+.why-inner { position: relative; z-index: 1; }
+.why-top { text-align: center; margin-bottom: 3.5rem; }
+.why-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-mid); margin-bottom: 0.75rem; }
+.why-h2 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 400; color: #fff; line-height: 1.2; }
+.why-h2 em { font-style: italic; color: var(--gold-mid); }
+.why-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media(min-width:600px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+.why-card {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 2rem 1.75rem; text-align: center;
+  backdrop-filter: blur(8px); transition: all 0.3s;
+}
+.why-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+.why-icon { font-size: 2.2rem; margin-bottom: 1.1rem; }
+.why-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: #fff; margin-bottom: 0.6rem; }
+.why-desc { font-size: 0.875rem; color: rgba(255,255,255,0.72); line-height: 1.8; }
+
+/* ── ONLINE ── */
+.online-section {
+  background: var(--gold-light); border-top: 1px solid var(--gold-mid); border-bottom: 1px solid var(--gold-mid);
+}
+.online-inner { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+@media(min-width:900px){.online-inner{grid-template-columns:1fr 1fr;gap:5rem}}
+.online-img-wrap { position: relative; }
+.online-img {
+  width: min(400px, 100%); aspect-ratio: 1;
+  border-radius: 30px; overflow: hidden;
+  box-shadow: var(--shadow);
+  margin: 0 auto;
+  position: relative;
+}
+.online-img img { width: 100%; height: 100%; object-fit: cover; }
+.online-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(42,32,23,0.2));
+}
+.online-badge {
+  position: absolute; top: -1rem; right: -0.5rem;
+  background: var(--sage); color: #fff;
+  padding: 0.85rem 1.25rem; border-radius: 16px;
+  font-family: var(--serif); font-size: 1rem; font-weight: 400;
+  box-shadow: var(--shadow);
+}
+@media(max-width:600px){.online-badge{display:none}}
+.online-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 400; color: var(--text); margin-bottom: 1.25rem; line-height: 1.2; }
+.online-h2 em { font-style: italic; color: var(--gold); }
+.online-text { font-size: 0.95rem; color: var(--text2); line-height: 1.85; margin-bottom: 2rem; }
+.online-features { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; }
+.of-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--text2); }
+.of-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--cream2); }
+.testi-intro { text-align: center; margin-bottom: 3rem; }
+.stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 0.1em; }
+
+.testi-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media(min-width:700px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+.testi-card {
+  background: #fff; border-radius: 20px; padding: 2rem;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.testi-card::before {
+  content: '"'; font-family: var(--serif); font-size: 5rem; font-weight: 300;
+  color: var(--sage-mid); line-height: 1; position: absolute; top: 0.5rem; left: 1.5rem;
+  opacity: 0.5;
+}
+.testi-stars { margin-bottom: 1.25rem; padding-top: 1.5rem; }
+.testi-quote { font-size: 0.9rem; color: var(--text2); line-height: 1.8; font-style: italic; margin-bottom: 1.25rem; }
+.testi-author { display: flex; align-items: center; gap: 0.75rem; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--sage-light); display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--sage-dark);
+  border: 2px solid var(--sage-mid); flex-shrink: 0;
+}
+.testi-name { font-weight: 600; font-size: 0.875rem; color: var(--text); }
+.testi-role { font-size: 0.75rem; color: var(--text3); }
+
+/* ── CTA BANNER ── */
+.cta-section {
+  background: var(--rose-light);
+  border-top: 1px solid var(--rose-mid); border-bottom: 1px solid var(--rose-mid);
+  text-align: center; padding: clamp(4rem, 8vw, 6rem) 0;
+}
+.cta-lotus { font-size: 3rem; margin-bottom: 1.25rem; }
+.cta-h2 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 400; color: var(--text); margin-bottom: 1.25rem; line-height: 1.15; }
+.cta-h2 em { font-style: italic; color: var(--rose); }
+.cta-sub { font-size: 1rem; color: var(--text2); line-height: 1.8; max-width: 560px; margin: 0 auto 2.5rem; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.btn-rose {
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+  padding: 0.85rem 2.2rem; background: var(--rose); color: #fff;
+  border-radius: 40px; border: none; cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(192,144,122,0.4);
+}
+.btn-rose:hover { filter: brightness(0.9); transform: translateY(-2px); }
+
+/* ── CONTACT FORM ── */
+.contact-section { background: var(--cream); }
+.contact-inner { display: grid; grid-template-columns: 1fr; gap: 4rem; }
+@media(min-width:900px){.contact-inner{grid-template-columns:1fr 1fr;align-items:start;gap:5rem}}
+.contact-h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 400; color: var(--text); margin-bottom: 1.25rem; line-height: 1.2; }
+.contact-h2 em { font-style: italic; color: var(--sage-dark); }
+.contact-sub { font-size: 0.925rem; color: var(--text2); line-height: 1.85; margin-bottom: 2rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1rem; }
+.cd-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--text2); }
+.cd-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+/* Form */
+.form-box {
+  background: #fff; border-radius: 24px; padding: 2.5rem;
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.form-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--text); margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.fg { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+.fg-row { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+@media(min-width:500px){.fg-row{grid-template-columns:1fr 1fr}}
+.flabel { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.finput, .fsel, .ftarea {
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 400; color: var(--text);
+  background: var(--cream); border: 1.5px solid var(--cream3); border-radius: 12px;
+  padding: 0.75rem 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; appearance: none; -webkit-appearance: none;
+}
+.finput:focus, .fsel:focus, .ftarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(107,140,111,0.12); }
+.finput::placeholder, .ftarea::placeholder { color: var(--text3); }
+.fsel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A7D6B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; background-color: var(--cream); }
+.fsel option { background: #fff; color: var(--text); }
+.ftarea { min-height: 120px; resize: vertical; }
+.fsub {
+  width: 100%; font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
+  padding: 0.9rem 1.5rem; background: var(--sage); color: #fff;
+  border: none; border-radius: 40px; cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(107,140,111,0.3); margin-top: 0.5rem;
+}
+.fsub:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+/* ── SECTION HEADER ── */
+.sec-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+.sec-eyebrow::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+.sec-h2 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 400; line-height: 1.2; color: var(--text); margin-bottom: 1rem; }
+.sec-h2 em { font-style: italic; color: var(--sage-dark); }
+.sec-sub { font-size: 0.975rem; color: var(--text2); line-height: 1.85; max-width: 560px; }
+
+/* ── FOOTER ── */
+footer { background: var(--text); color: rgba(253,248,242,0.7); padding: 3.5rem 0 2rem; }
+.ft-inner { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(253,248,242,0.12); }
+@media(min-width:700px){.ft-inner{grid-template-columns:2fr 1fr 1fr}}
+.ft-brand-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--cream); margin-bottom: 0.4rem; }
+.ft-brand-sub { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-mid); margin-bottom: 1rem; }
+.ft-brand-p { font-size: 0.82rem; line-height: 1.8; max-width: 260px; }
+.ft-col-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--cream); margin-bottom: 1rem; }
+.ft-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.ft-col-links a { font-size: 0.82rem; color: rgba(253,248,242,0.6); transition: color 0.2s; }
+.ft-col-links a:hover { color: var(--cream); }
+.ft-bottom { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.ft-copy { font-size: 0.75rem; }
+.ft-heart { color: var(--rose); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-name">Aaroma</span>
+      <span class="nav-logo-sub">Life Coaching</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">How We Help</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Session</a>
+    <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕ Close</button>
+  <a href="#about">About</a>
+  <a href="#services">How We Help</a>
+  <a href="#why">Why Us</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact" style="color:var(--sage)">Book a Session 🌸</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow reveal">Welcome to Aaroma Life Coaching</div>
+        <h1 class="hero-h1 reveal" style="transition-delay:.05s">
+          A safe space for<br>
+          <em>healing, clarity,</em><br>
+          and transformation.
+        </h1>
+        <p class="hero-sub reveal" style="transition-delay:.1s">
+          If you're feeling overwhelmed, emotionally drained, or simply seeking positive change — we are here to support your journey, one step at a time.
+        </p>
+        <div class="hero-btns reveal" style="transition-delay:.15s">
+          <a href="#contact" class="btn-primary">Begin Your Journey</a>
+          <a href="#services" class="btn-outline">How We Help</a>
+        </div>
+      </div>
+
+      <div class="hero-img-wrap reveal" style="transition-delay:.2s">
+        <div class="hero-img-bg">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=85&fit=crop&crop=center" alt="Peaceful Buddha meditation" loading="eager">
+        </div>
+        <div class="hero-badge hb-1">
+          <span class="hb-icon">🕊️</span>
+          <div class="hb-text">
+            <span class="hb-val">100% Online</span>
+            <span class="hb-lbl">Private &amp; Confidential</span>
+          </div>
+        </div>
+        <div class="hero-badge hb-2">
+          <span class="hb-icon">🌿</span>
+          <div class="hb-text">
+            <span class="hb-val">15+ Years</span>
+            <span class="hb-lbl">Expert Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span class="strip-item">Healing</span>
+    <span class="strip-item">Clarity</span>
+    <span class="strip-item">Inner Peace</span>
+    <span class="strip-item">Transformation</span>
+    <span class="strip-item">Confidence</span>
+    <span class="strip-item">Purpose</span>
+    <span class="strip-item">Balance</span>
+    <span class="strip-item">Empowerment</span>
+    <span class="strip-item">Healing</span>
+    <span class="strip-item">Clarity</span>
+    <span class="strip-item">Inner Peace</span>
+    <span class="strip-item">Transformation</span>
+    <span class="strip-item">Confidence</span>
+    <span class="strip-item">Purpose</span>
+    <span class="strip-item">Balance</span>
+    <span class="strip-item">Empowerment</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro-section section" id="about">
+  <div class="container">
+    <div class="intro-lotus reveal">☸️</div>
+    <h2 class="intro-h2 reveal" style="transition-delay:.05s">You deserve to live with<br><em>peace, confidence, and purpose.</em></h2>
+    <div class="divider reveal" style="transition-delay:.1s"><div class="divider-line"></div><span class="divider-icon">🪷</span><div class="divider-line"></div></div>
+    <p class="intro-sub reveal" style="transition-delay:.12s">At Aaroma Life Coaching, we believe every person holds within them the capacity for profound transformation. Whether you're navigating stress, searching for direction, or ready to step into your most empowered self — this is a safe, compassionate space built entirely for you.</p>
+  </div>
+</section>
+
+<!-- HOW WE HELP -->
+<section class="help-section section" id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">How We Help You</div>
+      <h2 class="sec-h2">Our coaching is designed<br>to help you <em>flourish.</em></h2>
+    </div>
+    <div class="help-grid">
+      <div class="help-card reveal">
+        <div class="help-card-icon">🧘</div>
+        <div class="help-card-title">Calm the Mind</div>
+        <p class="help-card-desc">Manage stress, overthinking, and emotional overwhelm with proven mindfulness tools and techniques.</p>
+      </div>
+      <div class="help-card reveal" style="transition-delay:.06s">
+        <div class="help-card-icon">⚖️</div>
+        <div class="help-card-title">Find Balance</div>
+        <p class="help-card-desc">Create a healthier, more sustainable work–life balance that nourishes your body, mind, and relationships.</p>
+      </div>
+      <div class="help-card reveal" style="transition-delay:.12s">
+        <div class="help-card-icon">✨</div>
+        <div class="help-card-title">Build Confidence</div>
+        <p class="help-card-desc">Develop self-confidence, clarity, and inner strength — so you show up fully and authentically.</p>
+      </div>
+      <div class="help-card reveal" style="transition-delay:.18s">
+        <div class="help-card-icon">🌱</div>
+        <div class="help-card-title">Grow &amp; Thrive</div>
+        <p class="help-card-desc">Experience real personal growth and start living a more fulfilled, meaningful life — on your own terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE SUPPORT -->
+<section class="support-section section">
+  <div class="container">
+    <div class="support-inner">
+      <div class="reveal">
+        <div class="support-img">
+          <div class="support-img-frame">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=85&fit=crop&crop=center" alt="Serene Buddha statue in nature" loading="lazy">
+          </div>
+          <div class="support-ornament">
+            <div class="so-num">1:1</div>
+            <div class="so-lbl">Personal Sessions</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="sec-eyebrow">How We Support You</div>
+        <h2 class="sec-h2">Through 100% online,<br>one-to-one <em>coaching</em></h2>
+        <ul class="support-list">
+          <li class="support-item">
+            <div class="si-check">✓</div>
+            <div class="si-text"><strong>A safe, confidential space</strong> where you feel truly heard and understood — without any judgment.</div>
+          </li>
+          <li class="support-item">
+            <div class="si-check">✓</div>
+            <div class="si-text"><strong>Deep understanding</strong> of your thoughts, emotions, and the recurring patterns that hold you back.</div>
+          </li>
+          <li class="support-item">
+            <div class="si-check">✓</div>
+            <div class="si-text"><strong>Clear and realistic goal-setting</strong> tailored entirely to your personal journey and aspirations.</div>
+          </li>
+          <li class="support-item">
+            <div class="si-check">✓</div>
+            <div class="si-text"><strong>Proven self-awareness tools</strong> and mindset techniques drawn from 15+ years of professional practice.</div>
+          </li>
+          <li class="support-item">
+            <div class="si-check">✓</div>
+            <div class="si-text"><strong>Simple, practical strategies</strong> you can apply immediately in your everyday life — starting today.</div>
+          </li>
+        </ul>
+        <p style="font-size:.875rem;color:var(--text3);font-style:italic;border-left:3px solid var(--sage-mid);padding-left:1rem;margin-top:1.5rem">Each session is gentle, supportive, and result-oriented — focused on creating <strong style="color:var(--text2);font-style:normal">lasting transformation</strong>, not just temporary motivation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why-section section" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-top reveal">
+        <p class="why-eyebrow">Why Choose Aaroma Life Coaching</p>
+        <h2 class="why-h2">Guided by expertise.<br>Grounded in <em>compassion.</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">🩺</div>
+          <div class="why-title">Qualified Doctor &amp; Life Coach</div>
+          <p class="why-desc">Your guide is a qualified doctor and certified life coach with over 15 years of experience in emotional health and personal transformation.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:.08s">
+          <div class="why-icon">🛡️</div>
+          <div class="why-title">Ethical &amp; Compassionate Care</div>
+          <p class="why-desc">We provide emotional safety, compassionate support, and a structured approach that is always professional, ethical, and deeply personal.</p>
+        </div>
+        <div class="why-card reveal" style="transition-delay:.16s">
+          <div class="why-icon">🎯</div>
+          <div class="why-title">Personalized, Structured Guidance</div>
+          <p class="why-desc">No generic scripts. Every session is tailored to your unique story, your specific challenges, and your personal vision for life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE / REACH -->
+<section class="online-section section">
+  <div class="container">
+    <div class="online-inner">
+      <div class="online-img-wrap reveal">
+        <div class="online-img">
+          <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=600&q=85&fit=crop&crop=center" alt="Peaceful meditation and mindfulness" loading="lazy">
+          <div class="online-badge">🌍 Anywhere in the World</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="sec-eyebrow">100% Online Sessions</div>
+        <h2 class="online-h2">Expert support from<br>the <em>comfort of your home.</em></h2>
+        <p class="online-text">You deserve real support without disruption to your life. All sessions happen entirely online — private, flexible, and accessible from wherever you are in the world.</p>
+        <div class="online-features">
+          <div class="of-row"><span class="of-icon">🏡</span>From your own home — in complete privacy</div>
+          <div class="of-row"><span class="of-icon">🕐</span>Flexible scheduling that works around your life</div>
+          <div class="of-row"><span class="of-icon">🔒</span>Fully confidential — a space that is only yours</div>
+          <div class="of-row"><span class="of-icon">🌐</span>Available anywhere — India and globally</div>
+        </div>
+        <a href="#contact" class="btn-primary">Schedule a Free Discovery Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section section" id="testimonials">
+  <div class="container">
+    <div class="testi-intro reveal">
+      <div class="sec-eyebrow" style="justify-content:center">Client Stories</div>
+      <h2 class="sec-h2" style="text-align:center">Lives <em>transformed.</em></h2>
+      <p style="text-align:center;font-size:.9rem;color:var(--text2);margin-top:.5rem">Hear from those who have walked this journey</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I came in feeling completely lost and overwhelmed. The sessions gave me clarity I hadn't felt in years. The approach is so gentle yet so powerful — I feel like a new person."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div><div class="testi-name">Priya M.</div><div class="testi-role">Marketing Professional, Mumbai</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.07s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The coaching sessions helped me manage my anxiety and find a work-life balance I thought was impossible. The tools I learned are things I still use every single day."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Rohan K.</div><div class="testi-role">Software Engineer, Bangalore</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.14s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"What sets Aaroma apart is the warmth and genuine care in every session. I've been to therapy before, but this felt different — more actionable, more empowering. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Anjali S.</div><div class="testi-role">Entrepreneur, Delhi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-lotus reveal">🪷</div>
+    <h2 class="cta-h2 reveal" style="transition-delay:.05s">
+      Ready to move from <em>confusion<br>to clarity?</em>
+    </h2>
+    <p class="cta-sub reveal" style="transition-delay:.1s">From stress to balance. From feeling stuck to feeling empowered. Aaroma Life Coaching is here to walk that journey with you — gently, purposefully, and at your own pace.</p>
+    <div class="cta-btns reveal" style="transition-delay:.15s">
+      <a href="#contact" class="btn-rose">Book Your Free Discovery Call 🌸</a>
+      <a href="#services" class="btn-outline">Explore Our Approach</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="sec-eyebrow">Let's Connect</div>
+        <h2 class="contact-h2">Begin your journey<br>toward <em>peace &amp; clarity.</em></h2>
+        <p class="contact-sub">Share a little about yourself and where you are right now. Your message is completely confidential. We'll respond within 24 hours to schedule your complimentary discovery session.</p>
+        <div class="contact-details">
+          <div class="cd-row"><div class="cd-icon">📍</div>100% Online — Available Worldwide</div>
+          <div class="cd-row"><div class="cd-icon">⏰</div>Flexible Scheduling — Your Time Zone</div>
+          <div class="cd-row"><div class="cd-icon">🔒</div>Fully Confidential &amp; Private</div>
+          <div class="cd-row"><div class="cd-icon">🩺</div>Qualified Doctor &amp; Life Coach</div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80&fit=crop" alt="Peaceful zen mountains" loading="lazy" style="border-radius:20px;box-shadow:var(--shadow);width:100%;max-width:380px;aspect-ratio:3/2;object-fit:cover">
+        </div>
+      </div>
+      <div class="form-box reveal" style="transition-delay:.1s">
+        <div class="form-title">🌸 Send Us a Message</div>
+        <form id="contactForm">
+          <div class="fg-row">
+            <div class="fg"><label class="flabel">Your Name</label><input class="finput" type="text" placeholder="Full name" required></div>
+            <div class="fg"><label class="flabel">Email Address</label><input class="finput" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="fg"><label class="flabel">What brings you here?</label>
+            <select class="fsel">
+              <option value="">Select a topic…</option>
+              <option>Stress &amp; Emotional Overwhelm</option>
+              <option>Work–Life Balance</option>
+              <option>Self-Confidence &amp; Clarity</option>
+              <option>Personal Growth</option>
+              <option>Life Transitions</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Tell me about yourself</label><textarea class="ftarea" placeholder="Share where you are right now and what you're hoping to achieve through coaching…"></textarea></div>
+          <button type="submit" class="fsub" id="fsub">Send Message 🌿</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-brand-name">Aaroma Life Coaching</div>
+        <div class="ft-brand-sub">Healing · Clarity · Transformation</div>
+        <p class="ft-brand-p">A safe, compassionate space for healing, personal growth, and lasting transformation. 100% online, one-to-one sessions worldwide.</p>
+      </div>
+      <div>
+        <div class="ft-col-title">Navigate</div>
+        <ul class="ft-col-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">How We Help</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-title">Coaching Areas</div>
+        <ul class="ft-col-links">
+          <li><a href="#services">Stress &amp; Anxiety</a></li>
+          <li><a href="#services">Work–Life Balance</a></li>
+          <li><a href="#services">Self-Confidence</a></li>
+          <li><a href="#services">Personal Growth</a></li>
+          <li><a href="#contact">Free Discovery Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p class="ft-copy">© 2025 Aaroma Life Coaching · Made with <span class="ft-heart">♥</span> for your transformation</p>
+      <p style="font-size:.75rem;color:rgba(253,248,242,0.4)">🔒 All sessions are fully confidential</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('ham').addEventListener('click', () => document.getElementById('mobMenu').classList.add('open'));
+document.getElementById('mobClose').addEventListener('click', () => document.getElementById('mobMenu').classList.remove('open'));
+document.querySelectorAll('.mob-menu a').forEach(l => l.addEventListener('click', () => document.getElementById('mobMenu').classList.remove('open')));
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('fsub');
+  btn.textContent = 'Message Sent 🌸 We\'ll be in touch soon!';
+  btn.style.background = '#4A6B4E';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Send Message 🌿'; btn.style.background = ''; btn.disabled = false; this.reset(); }, 5000);
+});
+</script>
+</body>
+</html>
